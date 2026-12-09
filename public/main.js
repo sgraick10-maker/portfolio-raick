@@ -329,14 +329,14 @@ function stepper(section, count, onStep, perStep = 70) {
 
 /* ---------- experience: year counter ---------- */
 (() => {
-  const yr = $('#yr'), lbl = $('#yrLabel'), o = { v: 2021 };
+  const yr = $('#yr'), lbl = $('#yrLabel'), o = { v: 2019 };
   $$('.exp-list li').forEach((li) => {
     ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%',
       onToggle: (s) => {
         if (!s.isActive) return;
         $$('.exp-list li').forEach((x) => x.classList.toggle('is-on', x === li || (x.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_FOLLOWING)));
         const to = +li.dataset.y;
-        gsap.to(o, { v: to, duration: .8, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(o.v); lbl.textContent = `${ui('year')} ${Math.round(o.v) - 2020}`; } });
+        gsap.to(o, { v: to, duration: .8, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(o.v); lbl.textContent = `${ui('year')} ${Math.round(o.v) - 2018}`; } });
       } });
   });
   $$('.exp-list li')[0].classList.add('is-on');
@@ -354,4 +354,4 @@ if (!reduce) {
 }
 addEventListener('load', () => ScrollTrigger.refresh());
 initLang({ promptDelay: 3200 });
-document.addEventListener('langchange', () => { $('#yrLabel').textContent = `${ui('year')} ${+$('#yr').textContent - 2020}`; requestAnimationFrame(() => ScrollTrigger.refresh()); });
+document.addEventListener('langchange', () => { $('#yrLabel').textContent = `${ui('year')} ${+$('#yr').textContent - 2018}`; requestAnimationFrame(() => ScrollTrigger.refresh()); });
