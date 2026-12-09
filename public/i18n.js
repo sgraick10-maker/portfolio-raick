@@ -26,7 +26,7 @@ const EN = {
   '.stats sup': 'years',
   '.stats div:nth-child(1) small': 'building digital products',
   '.stats div:nth-child(2) small': 'companies and software houses',
-  '.stats div:nth-child(3) small': 'countries served: Brazil, UK and USA',
+  '.stats div:nth-child(3) small': 'countries served: Brazil and the UK',
   '.stats div:nth-child(4) small': 'platforms: web, iOS and mobile',
   '#servicos .sec-top': '<span>(02)</span><b>What I do</b><em>Usually on the same project</em>',
   '.svc-kicker': 'From the spec to the last endpoint.',
