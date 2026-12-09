@@ -248,7 +248,7 @@ function stepper(section, count, onStep, perStep = 70) {
 /* ---------- curved 3D gallery ---------- */
 (() => {
   const sec = $('#trabalho'), canvas = $('#gallery');
-  const items = $$('#workList a').map((a) => ({ href: a.href, name: a.textContent, desc: a.dataset.desc, descEn: a.dataset.descEn, img: a.dataset.img }));
+  const items = $$('#workList a').map((a) => ({ href: a.href, name: a.textContent, desc: a.dataset.desc, descEn: a.dataset.descEn, img: a.dataset.img, status: a.dataset.status }));
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -274,11 +274,13 @@ function stepper(section, count, onStep, perStep = 70) {
 
   const total = (items.length - 1) * STEP;
   let target = 0, current = 0, drag = null, active = -1, hovered = -1;
-  const ui = { name: $('#wkName'), desc: $('#wkDesc'), link: $('#wkLink'), idx: $('#wkIdx') };
+  const ui = { name: $('#wkName'), desc: $('#wkDesc'), link: $('#wkLink'), idx: $('#wkIdx'), status: $('#wkStatus') };
+  const STATUS = { done: ['Entregue ao cliente', 'Delivered to client'], dev: ['Em desenvolvimento', 'In development'] };
   const setActive = (i) => {
     if (i === active) return; active = i; const it = items[i];
-    gsap.fromTo([ui.name, ui.desc], { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05 });
-    ui.name.textContent = it.name; ui.desc.textContent = document.documentElement.lang === 'en' ? it.descEn : it.desc; ui.link.href = it.href; ui.idx.textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    gsap.fromTo([ui.status, ui.name, ui.desc], { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05 });
+    ui.name.textContent = it.name; ui.desc.textContent = document.documentElement.lang === 'en' ? it.descEn : it.desc; ui.link.href = it.href;
+    const lbl = STATUS[it.status] || STATUS.dev; ui.status.textContent = lbl[document.documentElement.lang === 'en' ? 1 : 0]; ui.status.className = `wk-status is-${it.status || 'dev'}`; ui.idx.textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   };
   setActive(0);
   document.addEventListener('langchange', () => { const a = active; active = -1; setActive(Math.max(0, a)); });
